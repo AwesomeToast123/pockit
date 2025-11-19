@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:gap/gap.dart';
 import 'package:pockit/common/themes.dart';
-import 'package:pockit/features/home_screen/widgets/accounts_card_widget.dart';
-import 'package:pockit/features/home_screen/widgets/budget_card_widget.dart'
-    show BudgetCardWidget;
-import 'package:pockit/features/home_screen/widgets/goals_card_widget.dart';
-import 'package:pockit/features/home_screen/widgets/pie_chart_widget.dart';
-import 'package:pockit/features/home_screen/widgets/shopping_list_widget.dart';
+import 'package:pockit/features/home_screen/screens/home_screen_accounts_screen.dart';
+import 'package:pockit/features/home_screen/screens/home_screen_budgetsgoals_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,6 +14,7 @@ class HomeScreen extends StatelessWidget {
       initialIndex: 0,
       child: Scaffold(
         floatingActionButton: FloatingActionButton(
+          backgroundColor: white,
           onPressed: () => {},
           child: Icon(FontAwesomeIcons.circlePlus, color: pockitGreen),
         ),
@@ -38,30 +34,13 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          title: const Text('Tabs Demo', style: TextStyle(color: white)),
+          title: const Text('Home', style: TextStyle(color: white)),
         ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  AccountsCardWidget(),
-                  Gap(50),
-                  PieChartWidget(daysExpended: 30, price: 5000.0),
-                  Gap(50),
-                  ShoppingListWidget(),
-                  Gap(50),
-                  GoalsCardWidget(),
-                  Gap(50),
-                  BudgetCardWidget(),
-                  Gap(50),
-                ],
-              ),
-            ),
-          ),
+        body: const TabBarView(
+            children: [
+                HomeScreenAccountsScreen(price: 5000, dayExpended: 30),
+                HomeScreenBudgetsgoalsScreen(),
+            ],
         ),
       ),
     );

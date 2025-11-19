@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pockit/common/themes.dart';
 import 'package:pockit/features/home_screen/widgets/bar_guage_widget.dart';
+import 'package:pockit/features/home_screen/screens/create_goal_screen.dart';
 
 class GoalsCardWidget extends StatelessWidget {
   const GoalsCardWidget({super.key});
@@ -30,7 +31,12 @@ class GoalsCardWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.all(10),
             child: InkWell(
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CreateGoalWidget()),
+                );
+              },
               child: Text(
                 "CREATE GOAL PLAN",
                 style: TextStyle(color: pockitGreen),

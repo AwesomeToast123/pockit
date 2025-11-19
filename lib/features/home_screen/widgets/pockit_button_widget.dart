@@ -5,17 +5,21 @@ class PockitButtonWidget extends StatelessWidget {
   const PockitButtonWidget({
     required this.textButton,
     required this.callbackFunction,
+    this.widthButton = 300,
+    this.heightButton = 70,
     super.key,
   });
 
   final String textButton;
   final VoidCallback callbackFunction;
+  final double? widthButton;
+  final double? heightButton;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 300,
-      height: 70,
+      width: widthButton,
+      height: heightButton,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: pockitGreen,

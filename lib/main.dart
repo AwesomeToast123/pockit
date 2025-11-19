@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:pockit/features/home_screen/screens/home_screen.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MultiProvider(providers: [], child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
